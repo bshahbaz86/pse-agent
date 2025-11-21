@@ -1,2 +1,5 @@
 # Auto-generated project deliverables created by the agents
 projects/
+
+# Example projects - ignore to reduce context overhead
+examples/projects/
