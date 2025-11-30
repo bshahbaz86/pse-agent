@@ -63,7 +63,7 @@ This system accelerates that process while maintaining professional quality stan
 
 ### Prerequisites
 
-- Claude Code CLI or API access
+- **Claude Code** (v0.2.0 or higher)
 - Git (for version control)
 - Markdown viewer/editor (optional, for reviewing outputs)
 
@@ -75,14 +75,19 @@ git clone <repository-url>
 cd pse-agent
 ```
 
-2. Review the agent instruction files:
-   - `orchestrator-agent.md`
-   - `discovery-agent.md`
-   - `strategy-agent.md`
-   - `execution-agent.md`
-   - `measurement-agent.md`
+2. The agents are pre-configured in `.claude/agents/` and will be automatically loaded by Claude Code:
+   - `pse-orchestrator-agent.md`
+   - `pse-discovery-agent.md`
+   - `pse-strategy-agent.md`
+   - `pse-execution-agent.md`
+   - `pse-measurement-agent.md`
 
 3. Review example outputs in the `examples/` folder to understand expected deliverable quality
+
+4. Start Claude Code in this directory:
+```bash
+claude-code
+```
 
 ## Usage
 
@@ -198,29 +203,35 @@ Create presentation-ready strategic plans for quarterly business reviews.
 ```
 pse-agent/
 ├── README.md                          # This file
-├── claude.md                          # System instructions for Claude Code
-├── orchestrator-agent.md              # Orchestrator agent instructions
-├── discovery-agent.md                 # Discovery agent instructions
-├── strategy-agent.md                  # Strategy agent instructions
-├── execution-agent.md                 # Execution agent instructions
-├── measurement-agent.md               # Measurement agent instructions
+├── CLAUDE.md                          # System instructions for Claude Code
+├── .claude/                           # Claude Code configuration
+│   └── agents/                        # Multi-agent system definitions
+│       ├── pse-orchestrator-agent.md  # Orchestrator agent
+│       ├── pse-discovery-agent.md     # Discovery agent (Phase 1)
+│       ├── pse-strategy-agent.md      # Strategy agent (Phase 2)
+│       ├── pse-execution-agent.md     # Execution agent (Phase 3)
+│       └── pse-measurement-agent.md   # Measurement agent (Phase 4)
 ├── examples/                          # Reference examples
 │   ├── discovery-example.md
 │   ├── strategy-example.md
 │   ├── execution-example.md
 │   ├── measurement-example.md
 │   ├── final-synthesis-example.md
-│   └── example-project-structure.md
+│   ├── summarize-prompt.md
+│   └── projects/                      # Complete example projects
+│       └── guild-data-ai-ep-satisfaction/
 └── projects/                          # Auto-created, git-ignored outputs
-    └── [project-name]/                # Contains the 01-05 deliverables
+    └── [project-name]/                # Contains the 01-06 deliverables
 ```
 
 ## Technical Details
 
 ### Agent Coordination
-- **Handoff Protocol**: Explicit manual confirmation required between agents
+- **Auto-Invocation**: Claude Code automatically invokes the right agent based on workflow state
+- **Handoff Protocol**: Explicit manual confirmation required between agents (configurable)
 - **Context Passing**: Each agent reads previous outputs to maintain continuity
 - **State Management**: Project folder serves as shared state across agents
+- **Tool Access**: Agents have access to Read, Write, WebSearch, WebFetch, and Bash tools
 
 ### Output Format
 - **Markdown**: All deliverables in GitHub-flavored markdown

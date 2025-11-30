@@ -84,12 +84,15 @@ Each new product strategy prompt creates a dedicated project folder inside the g
 
 ```
 pse-agent/
-├── claude.md (this file)
-├── orchestrator-agent.md
-├── discovery-agent.md
-├── strategy-agent.md
-├── execution-agent.md
-├── measurement-agent.md
+├── CLAUDE.md (this file)
+├── README.md
+├── .claude/
+│   └── agents/
+│       ├── pse-orchestrator-agent.md
+│       ├── pse-discovery-agent.md
+│       ├── pse-strategy-agent.md
+│       ├── pse-execution-agent.md
+│       └── pse-measurement-agent.md
 ├── examples/
 │   ├── discovery-example.md
 │   ├── strategy-example.md
@@ -164,15 +167,19 @@ The Orchestrator performs a superior/final review checking:
 
 All agents should reference the example files in `/examples/` for one-shot learning to understand expected output format, depth, and structure.
 
-## Agent Instructions
+## Agent Architecture
 
-Detailed instructions for each agent are located in their respective `.md` files:
-- See `orchestrator-agent.md` for initialization, synthesis logic, and summary generation
-- See `discovery-agent.md` for business understanding deliverables
-- See `strategy-agent.md` for data synthesis and prioritization
-- See `execution-agent.md` for solution generation and roadmapping
-- See `measurement-agent.md` for KPI definition and experimentation design
-- See `examples/summarize-prompt.md` for executive summary template and format guidelines
+The system uses Claude Code's agent framework with 5 specialized agents located in `.claude/agents/`:
+
+- **pse-orchestrator-agent** - Project initialization, workflow coordination, synthesis, and summary generation
+- **pse-discovery-agent** - Business understanding and foundational context (Phase 1)
+- **pse-strategy-agent** - Data synthesis and theme prioritization (Phase 2)
+- **pse-execution-agent** - Solution generation and roadmap planning (Phase 3)
+- **pse-measurement-agent** - KPI definition and experimentation design (Phase 4)
+
+Each agent is automatically invoked by Claude Code based on the workflow state. Agents have access to necessary tools (Read, Write, WebSearch, Bash) to complete their phase deliverables autonomously.
+
+See `examples/summarize-prompt.md` for executive summary template and format guidelines.
 
 ## Summary Generation Process
 
